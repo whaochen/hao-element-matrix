@@ -141,5 +141,41 @@
       "混合冷媒重算"
     ],
     "emblemType": "default"
+  },
+  "S": {
+    "shortName": "係數熱值",
+    "title": "環境部溫室氣體排放係數與熱值查詢工具箱",
+    "subtitle": "MOENV Factor & LHV Atlas",
+    "description": "整合環境部 113 年公告排放係數（固定/移動燃燒、製程與電子製品矩陣、逸散共 347 筆）、114 年度熱值與電力排碳係數，並附 6.0.4 舊版熱值對照註記與透明試算器（活動數據 4 位、係數 10 位、排放量 4 位）。",
+    "whyElement": "硫位於氧 O 正下方、緊鄰磷 P，象徵石化燃料燃燒、工業製程與 SF₆ 等含硫氣體，與碳、氮、氧、氟共同構成溫室氣體盤查核心係數基石。",
+    "url": "https://factor-lookup-web.pages.dev/",
+    "domainLabel": "factor-lookup-web.pages.dev",
+    "status": "live",
+    "statusLabel": "LIVE 上線中",
+    "accessTier": "L0",
+    "tags": [
+      "環境部113係數",
+      "114熱值與電力",
+      "透明試算器"
+    ],
+    "emblemType": "default"
+  },
+  "Cl": {
+    "shortName": "盤查代碼",
+    "title": "環境部溫室氣體盤查代碼速查器",
+    "subtitle": "MOENV GHG Code Lookup V2",
+    "description": "100% 萃取自環境部《溫室氣體盤查作業相關代碼檔V2》，以附表七（設備 358）↔ 附表八（原燃物料 6,222）雙欄聯動配對為核心，附行業／郵遞區號輔助參考、化學式下標排版、TSV/CSV 配對匯出與逐列溯源。",
+    "whyElement": "Cl 對應 Code Lookup 首字母縮寫，且與 F（氟，GWP 對照）同屬鹵素「檢測驗證與合規」族，於第三週期緊鄰 F 正下方組成盤查合規查驗雙星；氯亦為辨識 CFCs／HCFCs 等附表十 168 筆停用冷媒的關鍵原子。",
+    "url": "https://code-lookup-web.pages.dev/",
+    "domainLabel": "code-lookup-web.pages.dev",
+    "status": "live",
+    "statusLabel": "LIVE 上線中",
+    "accessTier": "L0",
+    "tags": [
+      "代碼檔V2",
+      "設備物料配對",
+      "逐列溯源"
+    ],
+    "emblemType": "default"
   }
 }
