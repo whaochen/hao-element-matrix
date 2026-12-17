@@ -1216,8 +1216,8 @@ async function init() {
   try {
     const [baseRes, projRes, veinsRes] = await Promise.all([
       fetch('data/periodic_base.json'),
-      fetch('data/projects.json'),
-      fetch('data/mining_veins.json')
+      fetch('data/projects.json', { cache: 'no-cache' }),
+      fetch('data/mining_veins.json', { cache: 'no-cache' })
     ]);
 
     if (!baseRes.ok || !projRes.ok || !veinsRes.ok) {

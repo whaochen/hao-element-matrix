@@ -1,4 +1,4 @@
 /data/projects.json
   Access-Control-Allow-Origin: *
   Access-Control-Allow-Methods: GET, HEAD, OPTIONS
-  Cache-Control: public, max-age=300
+  Cache-Control: public, max-age=0, must-revalidate
