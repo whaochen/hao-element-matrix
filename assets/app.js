@@ -183,6 +183,16 @@ function getFamilyInfo(familyKey) {
   return base;
 }
 
+function getElementColor(el, project) {
+  if (state.resolvedTheme === 'light' && project?.accentColorLight) {
+    return project.accentColorLight;
+  }
+  if (project?.accentColor) {
+    return project.accentColor;
+  }
+  return getFamilyInfo(el.family).color;
+}
+
 function buildLaunchUrl(rawUrl) {
   if (!rawUrl || rawUrl === '#') return '#';
   if (state.themePref !== 'light' && state.themePref !== 'dark') {
@@ -389,9 +399,10 @@ function renderSpotlight() {
 
   const family = getFamilyInfo(el.family);
   const project = state.projects[el.symbol] || null;
+  const elColor = getElementColor(el, project);
   const isLocked = state.lockedSymbol === el.symbol;
 
-  dom.spotlightCard.style.setProperty('--spot-color', family.color);
+  dom.spotlightCard.style.setProperty('--spot-color', elColor);
 
   // 左欄：全息元素磚（僅在已點亮元素啟用 3D 雙面全息旋轉；雙字母符號套用 is-multi-char）
   dom.spotHoloTile.classList.toggle('is-lit-3d', Boolean(project));
@@ -417,7 +428,7 @@ function renderSpotlight() {
   }
 
   // 中欄：徽章、標題、完整介紹、為何是這個元素彩蛋欄、標籤與網域
-  dom.spotEmblem.innerHTML = buildEmblemSvg(project?.emblemType || 'default', family.color);
+  dom.spotEmblem.innerHTML = buildEmblemSvg(project?.emblemType || 'default', elColor);
   dom.spotSectorPill.textContent = family.sector;
 
   if (project) {
@@ -494,6 +505,7 @@ function renderPeriodicGrid() {
   for (const el of state.elements) {
     const family = getFamilyInfo(el.family);
     const project = state.projects[el.symbol] || null;
+    const elColor = getElementColor(el, project);
     const isLit = Boolean(project);
     const bottomLabel = project?.shortName || el.nameZh;
 
@@ -504,7 +516,7 @@ function renderPeriodicGrid() {
     btn.dataset.family = el.family;
     btn.style.gridColumn = String(el.col);
     btn.style.gridRow = String(el.row);
-    btn.style.setProperty('--el-color', family.color);
+    btn.style.setProperty('--el-color', elColor);
     btn.setAttribute(
       'aria-label',
       `${el.number} 號元素 ${el.nameZh} ${el.symbol}${isLit ? `，已點亮：${project.title}` : '，休眠中'}`
@@ -598,9 +610,8 @@ function handleTileMove(el, evt) {
 }
 
 function showHoverPill(el, evt) {
-  const family = getFamilyInfo(el.family);
   const project = state.projects[el.symbol];
-  dom.hoverPillDot.style.background = family.color;
+  dom.hoverPillDot.style.background = getElementColor(el, project);
   dom.hoverPillMain.textContent = `${el.number} ${el.symbol} ${el.nameZh}`;
   dom.hoverPillHint.textContent = project ? `· ${project.title}（點擊鎖定）` : '· 點擊鎖定檢視';
   positionHoverPill(evt);
@@ -856,11 +867,12 @@ function renderListView() {
       .map((el) => {
         const fam = getFamilyInfo(el.family);
         const proj = state.projects[el.symbol];
+        const elColor = getElementColor(el, proj);
         const tagsHtml = (proj.tags || [])
           .map((t) => `<span class="spot-tag">${escapeHtml(t)}</span>`)
           .join('');
         return `
-          <article class="list-project-card" style="--el-color: ${fam.color};">
+          <article class="list-project-card" style="--el-color: ${elColor};">
             <div class="list-project-head">
               <div class="list-symbol-badge">
                 <strong>${el.symbol}</strong>
@@ -878,7 +890,7 @@ function renderListView() {
             <p class="spot-desc">${escapeHtml(proj.description)}</p>
             ${
               proj.whyElement
-                ? `<div class="spot-why" style="--spot-color: ${fam.color};">
+                ? `<div class="spot-why" style="--spot-color: ${elColor};">
                      <span class="spot-why-title">✦ 為何是 ${escapeHtml(el.symbol)}（${escapeHtml(el.nameZh)}）？</span>
                      <span class="spot-why-text">${escapeHtml(proj.whyElement)}</span>
                    </div>`

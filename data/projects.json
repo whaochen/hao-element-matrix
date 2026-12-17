@@ -153,6 +153,8 @@
     "status": "live",
     "statusLabel": "LIVE 上線中",
     "accessTier": "L0",
+    "accentColor": "#ffd740",
+    "accentColorLight": "#B45309",
     "tags": [
       "環境部113係數",
       "114熱值與電力",

@@ -40,6 +40,7 @@
   const CUSTOM_COLORS = {
     C: '#00e676',
     O: '#38bdf8',
+    S: '#ffd740',
     Ti: '#40c4ff'
   };
 
