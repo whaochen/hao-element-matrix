@@ -123,5 +123,23 @@
       "批次截圖ZIP"
     ],
     "emblemType": "default"
+  },
+  "F": {
+    "shortName": "GWP對照",
+    "title": "GWP 跨版本對照查詢與引用指南",
+    "subtitle": "IPCC & MOENV GWP Atlas",
+    "description": "整合 IPCC AR4 / AR5 / 環境部 113 公告暨代碼表 297 筆 / AR6（WGI、WGIII Table 9、2025 Errata v7）共 382 筆資料與 55 種混合冷媒跨版本試算，零捏造逐句溯源。",
+    "whyElement": "氟是絕大多數高 GWP 強效溫室氣體（HFCs、HFOs、PFCs、SF₆、NF₃ 與混合冷媒）的核心原子，於第二週期緊鄰碳氧點亮首顆鹵素金星。",
+    "url": "https://gwp-toolbox.pages.dev/",
+    "domainLabel": "gwp-toolbox.pages.dev",
+    "status": "live",
+    "statusLabel": "LIVE 上線中",
+    "accessTier": "L0",
+    "tags": [
+      "IPCC AR6 Errata",
+      "環境部113公告",
+      "混合冷媒重算"
+    ],
+    "emblemType": "default"
   }
 }
